@@ -1,2 +1,9 @@
-const {DateTime}=require('luxon');
-module.exports=function(c){c.addPassthroughCopy({'src/assets':'assets'});c.addPassthroughCopy({'src/admin':'admin'});c.addPassthroughCopy({'src/robots.txt':'robots.txt'});c.addPassthroughCopy({'src/ads.txt':'ads.txt'});c.addCollection('posts',api=>api.getFilteredByGlob('src/posts/*.md').filter(p=>!p.data.draft).sort((a,b)=>b.date-a.date));c.addFilter('date',d=>DateTime.fromJSDate(d,{zone:'utc'}).toFormat('dd LLL yyyy'));c.addFilter('year',()=>new Date().getFullYear());c.addFilter('slug',s=>String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));c.addFilter('dateIso',d=>d?DateTime.fromJSDate(d,{zone:'utc'}).toISODate():new Date().toISOString().slice(0,10));return {dir:{input:'src',includes:'_includes',layouts:'_includes/layouts',output:'_site'},markdownTemplateEngine:'njk',htmlTemplateEngine:'njk'};};
+module.exports = function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({"src/assets":"assets"});
+  eleventyConfig.addPassthroughCopy({"src/admin":"admin"});
+  eleventyConfig.addPassthroughCopy({"src/robots.txt":"robots.txt"});
+  eleventyConfig.addPassthroughCopy({"src/ads.txt":"ads.txt"});
+  eleventyConfig.addCollection("posts", api => api.getFilteredByGlob("src/posts/*.md").sort((a,b)=>b.date-a.date));
+  eleventyConfig.addFilter("dateLabel", value => new Date(value).toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"}));
+  return {dir:{input:"src",includes:"_includes",data:"_data",output:"_site"},templateFormats:["njk","md","html"],markdownTemplateEngine:"njk",htmlTemplateEngine:"njk"};
+};
