@@ -1,0 +1,1 @@
+module.exports=class{data(){return{permalink:'/search-index.json',eleventyExcludeFromCollections:true}}render(d){return JSON.stringify(d.collections.posts.map(p=>({title:p.data.title,description:p.data.description,category:p.data.category,date:p.date.toISOString(),url:p.url})))}}

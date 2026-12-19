@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+pagination:
+ data: categories
+ size: 1
+ alias: category
+permalink: "/category/{{category|slug}}/"
+eleventyComputed:
+ title: "{{category}} News"
+ description: "Latest {{category}} news and analysis from NaijaPulse."
+---
+<section class="pagehero"><div class="wrap"><small class="kicker">NAIJAPULSE CATEGORY</small><h1>{{category}}</h1><p>Fresh stories, useful context and perspectives that matter.</p></div></section><section class="wrap section"><div class="grid">{% set matching=collections.posts|selectattr('data.category','equalto',category)|list %}{% for post in matching %}{% include "card.njk" %}{% else %}<p>Stories coming soon. Please check back.</p>{% endfor %}</div></section>
